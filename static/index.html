@@ -1,35 +1,203 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="/manifest.json"><title>PaperMark — AI Past Paper Marker</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1728">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.json">
+<title>PaperMark — Free Past Paper Marking Workspace</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121e30;--line:#26364d;--muted:#a9b8ca;--blue:#72a7ff;--white:#f5f8ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 500px at 50% -150px,#1b3760 0,transparent 70%),var(--bg);color:var(--white);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{max-width:760px;margin:auto;padding:24px 16px 48px}.top{display:flex;align-items:center;gap:12px;margin:8px 0 28px}.logo{width:42px;height:42px;border-radius:14px;background:#244a7b;display:grid;place-items:center;font-size:22px}.brand{font-weight:800;font-size:20px}.sub{color:var(--muted);font-size:13px}.hero h1{font-size:clamp(30px,7vw,46px);line-height:1.08;margin:0 0 12px;letter-spacing:-1.2px}.hero p{color:var(--muted);margin:0 0 22px}.card{background:linear-gradient(160deg,#17263b,#101a2a);border:1px solid var(--line);border-radius:22px;padding:18px;margin:16px 0}.label{font-weight:700;margin:0 0 8px;display:block}.hint{color:var(--muted);font-size:13px;margin:4px 0 12px}select,input[type=file]{width:100%;background:#0b1524;color:var(--white);border:1px solid #344761;border-radius:12px;padding:12px;font:inherit}input[type=file]{padding:10px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:1px solid #45618a;border-radius:14px;background:#1b3558;color:white;padding:14px 12px;font:700 15px system-ui;cursor:pointer;text-align:center}.btn.primary{background:#3976d5;border-color:#3976d5;grid-column:1/-1}.btn:disabled{opacity:.5}.preview{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.preview img{width:82px;height:100px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.status{padding:13px;border-radius:12px;background:#0b1524;border:1px solid var(--line);white-space:pre-wrap}.notice{color:#ffdc9a;background:#392b15;border:1px solid #705322;padding:12px;border-radius:12px;font-size:13px}.result{display:none}.small{font-size:12px;color:var(--muted)}footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}@media(max-width:420px){.wrap{padding:18px 12px 36px}.card{padding:14px}.actions{grid-template-columns:1fr}.btn.primary{grid-column:auto}}
-</style></head>
-<body><main class="wrap">
-<header class="top"><div class="logo">✎</div><div><div class="brand">PaperMark</div><div class="sub">Past paper practice, clearer feedback</div></div></header>
-<section class="hero"><h1>Mark your past paper answers.</h1><p>Photograph the question and your written answer. Add the paper cover or the official mark scheme when needed.</p></section>
-<section class="card">
-<label class="label" for="board">Exam board</label><select id="board"><option>Auto-detect</option><option>Pearson Edexcel</option><option>Cambridge International</option><option>AQA</option></select>
-<p class="hint">Upload clear photos showing both the question and your answer.</p>
-<div class="actions"><label class="btn" for="camera">📷 Take photo</label><input id="camera" type="file" accept="image/*" capture="environment" multiple hidden><label class="btn" for="gallery">🖼 Choose photos</label><input id="gallery" type="file" accept="image/*" multiple hidden></div><div id="preview" class="preview"></div>
-<div style="height:16px"></div><label class="label" for="cover">Paper front cover (optional)</label><input id="cover" type="file" accept="image/*"><p class="hint">If the paper cannot be identified, the app may ask you for this.</p>
-<label class="label" for="scheme">Official mark scheme PDF (recommended if you have it)</label><input id="scheme" type="file" accept="application/pdf"><p class="hint">Use the mark scheme for the exact same paper, year and session.</p>
-<div style="height:16px"></div><button class="btn primary" id="mark">Mark my answers</button>
-<div style="height:12px"></div><div id="status" class="status" role="status">Ready when you are. Add at least one question-and-answer photo.</div>
+:root{color-scheme:dark;--bg:#09111f;--panel:#121f32;--panel2:#172840;--line:#2a3c55;--muted:#aebdd0;--txt:#f4f7fd;--blue:#4b8ff0;--green:#42c99a;--gold:#f6c66b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(850px 420px at 50% -170px,#214777 0,transparent 72%),var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:940px;margin:auto;padding:18px 16px 54px}.top{display:flex;align-items:center;gap:12px;margin:6px 0 28px}.logo{height:44px;width:44px;border-radius:14px;background:#254b7e;display:grid;place-items:center;font-size:24px}.brand{font-size:20px;font-weight:800;letter-spacing:-.3px}.sub{font-size:12px;color:var(--muted)}.hero h1{font-size:clamp(32px,7vw,48px);line-height:1.06;letter-spacing:-1.6px;margin:0 0 12px}.hero p{color:var(--muted);max-width:680px;margin:0 0 18px}.freepill{display:inline-flex;align-items:center;gap:7px;background:#123d37;border:1px solid #28695d;color:#8ce8c8;border-radius:99px;padding:6px 10px;font-size:12px;font-weight:750;margin-bottom:15px}
+.card{background:linear-gradient(145deg,#15253a,#101a2a);border:1px solid var(--line);border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 12px 30px #0002}.secthead{display:flex;align-items:center;gap:10px;margin:0 0 14px}.num{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#244876;color:#cce0ff;font-weight:800}.secthead h2{font-size:18px;margin:0}.hint{font-size:13px;color:var(--muted);margin:5px 0 12px}.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{min-width:0}.field.full{grid-column:1/-1}.label{display:block;font-size:13px;font-weight:700;margin:0 0 6px}.input,select,textarea{width:100%;border:1px solid #394e69;border-radius:11px;padding:11px 12px;background:#0b1626;color:var(--txt);font:inherit;min-width:0}.input:focus,select:focus,textarea:focus{outline:2px solid #548fe1;outline-offset:1px}textarea{min-height:70px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:9px}.btn{appearance:none;border:1px solid #47658b;border-radius:12px;background:#203a5d;color:white;padding:11px 14px;font:700 14px system-ui;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn.primary{background:#397bd6;border-color:#397bd6}.btn.secondary{background:#17283e}.btn.soft{background:#0d192a}.btn.danger{background:#48252d;border-color:#80434f}.btn:disabled{opacity:.5;cursor:not-allowed}.uploadarea{border:1px dashed #58779e;border-radius:15px;padding:15px;background:#0d1929}.fileinput{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:13px}.thumb{position:relative;background:#0b1626;border:1px solid var(--line);border-radius:12px;padding:7px;min-width:0}.thumb img{width:100%;height:115px;object-fit:contain;border-radius:8px;background:#09111b}.thumb .filename{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);margin-top:5px}.thumb button{margin-top:6px;width:100%;padding:6px;font-size:12px}
+.pdfbox{display:none;margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0a1422}.pdfbox iframe{display:block;width:100%;height:480px;border:0;background:white}.pdfhead{padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}.notice{padding:12px 13px;border-radius:12px;background:#342b19;border:1px solid #69552b;color:#ffe0a0;font-size:13px}.info{padding:12px 13px;border-radius:12px;background:#102b35;border:1px solid #235463;color:#b8e8f1;font-size:13px}
+.dropzone{margin-top:10px;padding:12px;text-align:center;border:1px dashed #354b68;border-radius:12px;color:var(--muted);font-size:13px}.dropzone.over{border-color:#6da8ff;background:#16335a}
+.rows{display:grid;gap:10px}.qrow{border:1px solid var(--line);border-radius:14px;background:#0d1929;padding:12px}.qtop{display:grid;grid-template-columns:1.1fr .8fr .8fr auto;gap:8px;align-items:end}.qrow .label{font-size:11px;color:var(--muted)}.qrow input{padding:9px 10px}.qrow textarea{margin-top:9px;min-height:58px}.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.total{background:#0c1726;border:1px solid var(--line);padding:12px;border-radius:13px}.total strong{display:block;font-size:23px;line-height:1.2}.total span{font-size:11px;color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}.saved{font-size:12px;color:#8ce8c8}.hidden{display:none!important}.resourcegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.resource{border:1px solid var(--line);border-radius:13px;padding:12px;background:#0d1929}.resource strong{display:block;font-size:13px;margin-bottom:6px}.resource a{color:#9fc5ff;font-size:12px}.footer{text-align:center;color:#8394aa;font-size:12px;margin:24px 0 0}
+@media(max-width:600px){.wrap{padding:14px 12px 40px}.card{padding:14px;border-radius:17px}.fieldgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.qtop{grid-template-columns:1fr 1fr}.qtop .qname{grid-column:1/-1}.qtop .remove{grid-column:1/-1}.resourcegrid{grid-template-columns:1fr}.totals{gap:6px}.total{padding:9px}.total strong{font-size:19px}.pdfbox iframe{height:390px}.btn{flex:1}}
+@media print{body{background:white;color:#111}.wrap{max-width:none;padding:0}.top,.hero,.card.upload,.card.meta,.card.resources,.actions,.notice,.dropzone,.btn,.footer{display:none!important}.card{background:white;color:#111;border:0;box-shadow:none;padding:0}.qrow,.total{background:white;color:#111;border:1px solid #bbb;break-inside:avoid}.small,.hint,.label,.total span{color:#444}.qrow input,.qrow textarea{border:0;background:white;color:#111;padding:2px}.qrow .remove{display:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top"><div class="logo">✎</div><div><div class="brand">PaperMark</div><div class="sub">A free, phone-friendly past-paper marking workspace</div></div></header>
+<section class="hero">
+<div class="freepill">✓ NO PAID APIS · NO SUBSCRIPTIONS · NO AI CREDITS</div>
+<h1>Check your past paper, question by question.</h1>
+<p>Add photos of the question and your answer, open the matching official mark scheme, then record your marks and feedback. Your photos and mark scheme stay on your device.</p>
 </section>
-<section class="card"><h2 style="font-size:18px;margin:0 0 8px">About AI marking</h2><div class="notice" id="availability">Checking whether AI marking is configured…</div><p class="small">Marking should only be trusted when the exact official mark scheme is verified. Always review feedback against your teacher's guidance.</p></section>
-<section class="card result" id="result"><h2>Marking feedback</h2><div id="feedback"></div></section>
-<footer>PaperMark is an independent study tool, not affiliated with Pearson, Cambridge International or AQA. Photos are sent to the app server only when you submit them for marking.</footer>
+
+<section class="card meta">
+<div class="secthead"><span class="num">1</span><h2>Identify your exam paper</h2></div>
+<div class="fieldgrid">
+<div class="field"><label class="label" for="board">Exam board</label><select class="input" id="board"><option value="">Choose exam board</option><option>Pearson Edexcel</option><option>Cambridge International</option><option>AQA</option><option>Other</option></select></div>
+<div class="field"><label class="label" for="qualification">Qualification</label><input class="input meta-input" id="qualification" placeholder="e.g. International GCSE"></div>
+<div class="field"><label class="label" for="subject">Subject</label><input class="input meta-input" id="subject" placeholder="e.g. Biology"></div>
+<div class="field"><label class="label" for="paper">Paper code / component</label><input class="input meta-input" id="paper" placeholder="e.g. 4BI1/1B"></div>
+<div class="field"><label class="label" for="session">Exam session</label><input class="input meta-input" id="session" placeholder="e.g. June"></div>
+<div class="field"><label class="label" for="year">Year</label><input class="input meta-input" id="year" inputmode="numeric" placeholder="e.g. 2025"></div>
+</div>
+<p class="hint">Enter the details from the front cover so you can check that the mark scheme matches the exact paper.</p>
+</section>
+
+<section class="card upload">
+<div class="secthead"><span class="num">2</span><h2>Add question and answer photos</h2></div>
+<p class="hint">Photograph each question together with your written answer. You can add several images.</p>
+<div class="uploadarea">
+<div class="actions">
+<label class="btn primary" for="cameraInput">📷 Take a photo</label>
+<input class="fileinput" id="cameraInput" type="file" accept="image/*" capture="environment">
+<label class="btn secondary" for="galleryInput">▧ Choose photos</label>
+<input class="fileinput" id="galleryInput" type="file" accept="image/*" multiple>
+<button class="btn soft" type="button" id="clearPhotos">Clear photos</button>
+</div>
+<div id="photoPreview" class="preview"></div>
+<div class="dropzone" id="dropzone">You can also paste a copied picture here or drop image files onto this area.</div>
+</div>
+<div style="height:15px"></div>
+<div class="fieldgrid">
+<div class="field"><label class="label" for="coverInput">Front cover photo (optional)</label><input class="input" id="coverInput" type="file" accept="image/*"></div>
+<div class="field"><label class="label" for="schemeInput">Official mark scheme PDF</label><input class="input" id="schemeInput" type="file" accept="application/pdf"></div>
+</div>
+<div id="coverPreview" class="hint"></div>
+<div id="pdfBox" class="pdfbox"><div class="pdfhead"><span id="pdfName">Selected mark scheme</span><a id="openPdf" class="btn soft" target="_blank" rel="noopener">Open PDF</a></div><iframe id="pdfFrame" title="Mark scheme PDF preview"></iframe></div>
+<p class="small" style="margin-top:12px">Files are handled in your browser only. They are not uploaded to PaperMark or sent to an AI service. Refreshing the page clears selected files, so keep the originals on your phone.</p>
+</section>
+
+<section class="card">
+<div class="secthead"><span class="num">3</span><h2>Record your marks</h2></div>
+<div class="info">Use the matching mark scheme to decide the marks. PaperMark calculates your totals and keeps your feedback notes — it does not automatically judge or award marks.</div>
+<div style="height:14px"></div>
+<div class="actions"><button class="btn primary" id="addQuestion">＋ Add question</button><button class="btn soft" id="clearMarks">Clear mark entries</button></div>
+<div style="height:12px"></div>
+<div class="rows" id="questionRows"></div>
+<div class="totals">
+<div class="total"><strong id="awardedTotal">0</strong><span>MARKS AWARDED</span></div>
+<div class="total"><strong id="availableTotal">0</strong><span>MARKS AVAILABLE</span></div>
+<div class="total"><strong id="percentTotal">—</strong><span>PERCENTAGE</span></div>
+</div>
+<div class="field"><label class="label" for="overallNotes">Overall feedback / what to revise next</label><textarea id="overallNotes" placeholder="Write down patterns in your mistakes and topics to revisit."></textarea></div>
+<div style="height:14px"></div>
+<div class="actions"><button class="btn primary" id="downloadReport">↓ Download mark report</button><button class="btn secondary" id="printReport">Print / Save as PDF</button></div>
+<p class="saved" id="saveStatus">Your marks and notes are saved in this browser on this device.</p>
+</section>
+
+<section class="card resources">
+<div class="secthead"><span class="num">4</span><h2>Find official mark schemes</h2></div>
+<p class="hint">Search the exam board's official resources yourself, then upload the exact matching mark scheme PDF above. Some resources may require a school login.</p>
+<div class="resourcegrid">
+<div class="resource"><strong>Pearson Edexcel</strong><a href="https://qualifications.pearson.com/en/support/support-topics/exams/past-papers.html" target="_blank" rel="noopener">Official past papers and mark schemes ↗</a></div>
+<div class="resource"><strong>Cambridge International</strong><a href="https://help.cambridgeinternational.org/hc/en-gb/articles/115004448905-Where-can-I-find-past-papers-mark-schemes-and-resources-for-our-exams" target="_blank" rel="noopener">Official resource guidance ↗</a></div>
+<div class="resource"><strong>AQA</strong><a href="https://www.aqa.org.uk/past-papers-and-mark-schemes-finder" target="_blank" rel="noopener">Official past papers finder ↗</a></div>
+</div>
+</section>
+<footer class="footer">PaperMark is an independent revision aid, not affiliated with any exam board. It does not automatically mark handwriting. Always confirm marks against the exact official mark scheme or your teacher's guidance.</footer>
 </main>
 <script>
-const camera=document.querySelector('#camera'),gallery=document.querySelector('#gallery'),preview=document.querySelector('#preview'),statusBox=document.querySelector('#status'),button=document.querySelector('#mark');let photos=[];
-function addFiles(list){for(const f of list){if(f.type.startsWith('image/'))photos.push(f)}render()}
-function render(){preview.innerHTML='';photos.forEach((f,i)=>{const img=document.createElement('img');img.alt='Question photo '+(i+1);img.src=URL.createObjectURL(f);preview.append(img)});statusBox.textContent=photos.length+' question photo(s) selected.'}
-camera.addEventListener('change',e=>{addFiles(e.target.files);camera.value=''});gallery.addEventListener('change',e=>{addFiles(e.target.files);gallery.value=''});
-async function check(){try{const r=await fetch('/api/health');const d=await r.json();document.querySelector('#availability').textContent=d.ai_ready?'AI marking is configured. Exact mark-scheme verification is still required.': 'AI marking is currently OFF. This free deployment does not use a paid AI API. To enable automated marking later, the site owner would need to arrange a separately billed AI API with a parent/guardian.'}catch(e){document.querySelector('#availability').textContent='Could not check server status.'}}
-button.addEventListener('click',async()=>{if(!photos.length){statusBox.textContent='Please add at least one photo first.';return}button.disabled=true;statusBox.textContent='Checking server…';const fd=new FormData();photos.forEach(f=>fd.append('questions',f));fd.append('exam_board',document.querySelector('#board').value);const cover=document.querySelector('#cover').files[0],scheme=document.querySelector('#scheme').files[0];if(cover)fd.append('cover',cover);if(scheme)fd.append('markscheme',scheme);try{const r=await fetch('/api/mark',{method:'POST',body:fd});const d=await r.json();if(!r.ok){statusBox.textContent=d.error||'Marking is not available.';return}if(d.status==='NEEDS_INFO'){statusBox.textContent=d.message||'More information is needed.';return}document.querySelector('#result').style.display='block';document.querySelector('#feedback').textContent=JSON.stringify(d,null,2);statusBox.textContent='Marking complete.'}catch(e){statusBox.textContent='Could not reach the marking service. Please try again later.'}finally{button.disabled=false}});
-check();
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
-</script></body></html>
+(function(){
+const $=function(id){return document.getElementById(id)};
+let photos=[], coverUrl=null, pdfUrl=null, rowCount=0;
+const STORE='papermark-free-v1';
+function text(v){return String(v==null?'':v)}
+function currentMeta(){return {board:$('board').value,qualification:$('qualification').value,subject:$('subject').value,paper:$('paper').value,session:$('session').value,year:$('year').value,overallNotes:$('overallNotes').value}}
+function makeRow(data){
+ data=data||{};rowCount++;
+ const row=document.createElement('div');row.className='qrow';
+ const top=document.createElement('div');top.className='qtop';
+ function field(label,value,placeholder,cls,type){
+  const box=document.createElement('div');if(cls)box.className=cls;
+  const lab=document.createElement('label');lab.className='label';lab.textContent=label;
+  const input=document.createElement('input');input.className='input';input.type=type||'text';input.value=text(value);input.placeholder=placeholder||'';
+  if(type==='number'){input.min='0';input.step='1';input.inputMode='numeric'}
+  box.append(lab,input);return {box,input};
+ }
+ const q=field('QUESTION / PART',data.question,'e.g. 1(a)','qname');
+ const got=field('AWARDED',data.awarded,'0','');
+ const max=field('OUT OF',data.available,'0','');
+ const remove=document.createElement('button');remove.type='button';remove.className='btn danger remove';remove.textContent='Remove';
+ top.append(q.box,got.box,max.box,remove);
+ const notes=document.createElement('textarea');notes.className='input';notes.placeholder='Feedback: which marking points did you get or miss?';notes.value=text(data.notes);
+ row.append(top,notes);$('questionRows').append(row);
+ [q.input,got.input,max.input,notes].forEach(function(el){el.addEventListener('input',update)});
+ remove.addEventListener('click',function(){row.remove();update()});
+ row._data=function(){return {question:q.input.value,awarded:got.input.value,available:max.input.value,notes:notes.value}};
+ update();return row;
+}
+function collectRows(){return Array.from($('questionRows').children).map(function(r){return r._data?r._data():{}})}
+function update(){
+ let got=0,max=0,valid=true;
+ collectRows().forEach(function(r){
+  const a=Number(r.awarded||0),b=Number(r.available||0);
+  if(a<0||b<0||a>b||!Number.isFinite(a)||!Number.isFinite(b))valid=false;
+  got+=Number.isFinite(a)?a:0;max+=Number.isFinite(b)?b:0;
+ });
+ $('awardedTotal').textContent=got;$('availableTotal').textContent=max;
+ $('percentTotal').textContent=max>0?(got/max*100).toFixed(1)+'%':'—';
+ $('saveStatus').textContent=valid?'Marks and notes saved on this device.':'Check entries: awarded marks must be between zero and the available marks.';
+ save();
+}
+function save(){
+ try{localStorage.setItem(STORE,JSON.stringify({meta:currentMeta(),rows:collectRows()}))}catch(e){}
+}
+function restore(){
+ try{
+  const v=JSON.parse(localStorage.getItem(STORE)||'null');if(!v)return;
+  Object.keys(v.meta||{}).forEach(function(k){if($(k))$(k).value=text(v.meta[k])});
+  (v.rows||[]).forEach(makeRow);
+ }catch(e){}
+}
+function addFiles(files){
+ Array.from(files||[]).forEach(function(f){if(f&&f.type&&f.type.indexOf('image/')===0)photos.push(f)});
+ renderPhotos();
+}
+function renderPhotos(){
+ $('photoPreview').innerHTML='';
+ photos.forEach(function(file,index){
+  const card=document.createElement('div');card.className='thumb';
+  const img=document.createElement('img');img.alt='Question and answer photo '+(index+1);img.src=URL.createObjectURL(file);
+  const name=document.createElement('div');name.className='filename';name.textContent=file.name||('Photo '+(index+1));
+  const remove=document.createElement('button');remove.className='btn danger';remove.type='button';remove.textContent='Remove';
+  remove.addEventListener('click',function(){photos.splice(index,1);renderPhotos()});
+  card.append(img,name,remove);$('photoPreview').append(card);
+ });
+}
+$('cameraInput').addEventListener('change',function(e){addFiles(e.target.files);e.target.value=''});
+$('galleryInput').addEventListener('change',function(e){addFiles(e.target.files);e.target.value=''});
+$('clearPhotos').addEventListener('click',function(){photos=[];renderPhotos()});
+$('coverInput').addEventListener('change',function(){
+ if(coverUrl)URL.revokeObjectURL(coverUrl);const f=this.files[0];coverUrl=f?URL.createObjectURL(f):null;
+ $('coverPreview').textContent=f?'Front cover selected: '+f.name:'No front cover selected.';
+});
+$('schemeInput').addEventListener('change',function(){
+ if(pdfUrl)URL.revokeObjectURL(pdfUrl);const f=this.files[0];
+ if(!f){$('pdfBox').style.display='none';return}
+ if(f.type!=='application/pdf'){alert('Please choose a PDF file.');this.value='';$('pdfBox').style.display='none';return}
+ pdfUrl=URL.createObjectURL(f);$('pdfName').textContent=f.name;$('pdfFrame').src=pdfUrl;$('openPdf').href=pdfUrl;$('pdfBox').style.display='block';
+});
+const drop=$('dropzone');
+drop.addEventListener('dragover',function(e){e.preventDefault();drop.classList.add('over')});
+drop.addEventListener('dragleave',function(){drop.classList.remove('over')});
+drop.addEventListener('drop',function(e){e.preventDefault();drop.classList.remove('over');addFiles(e.dataTransfer.files)});
+document.addEventListener('paste',function(e){const items=e.clipboardData&&e.clipboardData.items;if(!items)return;const fs=[];for(let i=0;i<items.length;i++){const f=items[i].getAsFile();if(f&&f.type.indexOf('image/')===0)fs.push(f)}if(fs.length)addFiles(fs)});
+$('addQuestion').addEventListener('click',function(){makeRow({question:String($('questionRows').children.length+1),awarded:'',available:'',notes:''})});
+$('clearMarks').addEventListener('click',function(){if(confirm('Clear all mark entries and feedback notes?')){$('questionRows').innerHTML='';$('overallNotes').value='';makeRow({question:'1'});update()}});
+$('board').addEventListener('change',save);
+document.querySelectorAll('.meta-input').forEach(function(el){el.addEventListener('input',save)});
+$('overallNotes').addEventListener('input',save);
+function report(){
+ const m=currentMeta(),rows=collectRows();let g=0,a=0;
+ rows.forEach(function(r){g+=Number(r.awarded||0);a+=Number(r.available||0)});
+ return ['PAPERMARK — MANUAL MARKING REPORT','Exam board: '+m.board,'Qualification: '+m.qualification,'Subject: '+m.subject,'Paper: '+m.paper,'Session: '+m.session,'Year: '+m.year,'', 'QUESTION MARKS',...rows.map(function(r){return (r.question||'Question')+': '+(r.awarded||0)+' / '+(r.available||0)+(r.notes?'\nFeedback: '+r.notes:'')}),'','TOTAL: '+g+' / '+a,(a?'Percentage: '+(g/a*100).toFixed(1)+'%':'Percentage: not available'),'','OVERALL FEEDBACK',m.overallNotes||'None entered','','Photos and mark schemes are not included in this report.'].join('\n');
+}
+$('downloadReport').addEventListener('click',function(){
+ const blob=new Blob([report()],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='PaperMark-report.txt';a.click();URL.revokeObjectURL(url);
+});
+$('printReport').addEventListener('click',function(){window.print()});
+restore();if(!$('questionRows').children.length)makeRow({question:'1',awarded:'',available:'',notes:''});
+})();
+</script>
+</body></html>
